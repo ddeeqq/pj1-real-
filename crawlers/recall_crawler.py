@@ -229,8 +229,8 @@ class RecallCrawler:
             }
             
             # Determine the action status
-            if any(status in text for status in ['Completed', 'Action completed', 'Repaired']):
-                result['status'] = 'Completed'
+            if any(status in text for status in ['완료', 'Action completed', 'Repaired']):
+                result['status'] = '완료'
             elif any(status in text for status in ['Not taken', 'Subject', 'Applicable']):
                 result['status'] = 'Outstanding'  
             else:
@@ -271,7 +271,7 @@ class RecallCrawler:
 
     def crawl_recent_recalls(self, days=30, max_pages=5):
         """Collect recent recall information (main crawling function)"""
-        db_helper.update_crawling_log('recall', 'Started')
+        db_helper.update_crawling_log('recall', '시작')
         total_collected = 0
         
         try:
@@ -315,11 +315,11 @@ class RecallCrawler:
                 # Delay between pages
                 time.sleep(self.delay)
             
-            db_helper.update_crawling_log('recall', 'Completed', total_collected)
+            db_helper.update_crawling_log('recall', '완료', total_collected)
             logger.info(f"🎉 Recall information collection complete! Total {total_collected} items")
             
         except Exception as e:
-            db_helper.update_crawling_log('recall', 'Failed', total_collected, str(e))
+            db_helper.update_crawling_log('recall', '오류', total_collected, str(e))
             logger.error(f"Recall crawling failed: {e}")
         finally:
             self.session.close()

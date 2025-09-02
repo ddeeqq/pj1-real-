@@ -202,13 +202,13 @@ class DataInitializer:
                 
                 # Determine severity
                 if 'airbag' in title or 'brake' in title or 'steering' in title:
-                    severity = 'Very Severe'
+                    severity = '매우심각'
                 elif 'engine' in title or 'transmission' in title:
-                    severity = 'Severe'
+                    severity = '심각'
                 elif 'emissions' in title or 'fuel' in title:
-                    severity = 'Moderate'
+                    severity = '보통'
                 else:
-                    severity = 'Minor'
+                    severity = '경미'
                 
                 # Process with a simple INSERT query
                 query = """

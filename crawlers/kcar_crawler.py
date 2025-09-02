@@ -249,7 +249,7 @@ class KCarCrawler:
 
     def crawl_used_car_prices(self, car_list, max_items_per_model=10):
         """Crawl used car price information (main function)"""
-        db_helper.update_crawling_log('kcar', 'Started')
+        db_helper.update_crawling_log('kcar', '시작')
         total_collected = 0
         
         try:
@@ -317,11 +317,11 @@ class KCarCrawler:
                 
                 logger.info(f"--- {manufacturer} {model_name}: {collected_for_year} items collected ---")
             
-            db_helper.update_crawling_log('kcar', 'Completed', total_collected)
+            db_helper.update_crawling_log('kcar', '완료', total_collected)
             logger.info(f" KCar crawling complete! Total {total_collected} items")
             
         except Exception as e:
-            db_helper.update_crawling_log('kcar', 'Failed', total_collected, str(e))
+            db_helper.update_crawling_log('kcar', '오류', total_collected, str(e))
             logger.error(f"KCar crawling failed: {e}")
         
         return total_collected

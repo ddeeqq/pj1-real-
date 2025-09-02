@@ -10,7 +10,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from kcar_crawler import KCarCrawler
 from encar_crawler import EncarCrawler
-from kbchachacha_crawler import KBChachachaCrawler
+from kbchachacha_crawler import KBChaChaChaCarCrawler
 from recall_crawler import RecallCrawler
 
 # Logging settings
@@ -47,7 +47,7 @@ class IntegratedCrawlerSystem:
         crawler_map = {
             'kcar': KCarCrawler,
             'encar': EncarCrawler,
-            'kb': KBChachachaCrawler
+            'kb': KBChaChaChaCarCrawler
         }
         for name, crawler_class in crawler_map.items():
             if self.config.get(name, {}).get('enabled', True):
@@ -64,7 +64,7 @@ class IntegratedCrawlerSystem:
         for name, instance in self.used_car_crawlers.items():
             logger.info(f"--- Starting {name.upper()} used car data collection ---")
             try:
-                collected_count = instance.crawl_and_save(car_list, max_items_per_model)
+                collected_count = instance.crawl_and_save(car_list)
                 results[name] = collected_count
                 logger.info(f"--- {name.upper()} collection complete: {collected_count} items ---")
             except Exception as e:

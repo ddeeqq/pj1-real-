@@ -266,7 +266,7 @@ class EncarCrawler:
 
     def crawl_used_car_prices(self, car_list, max_items_per_model=10):
         """Crawl used car price information (main function)"""
-        db_helper.update_crawling_log('encar', 'Started')
+        db_helper.update_crawling_log('encar', '시작')
         total_collected = 0
         
         try:
@@ -282,7 +282,7 @@ class EncarCrawler:
                 # Get/create model ID
                 model_id = db_helper.get_or_insert_car_model(manufacturer, model_name)
                 if not model_id:
-                    logger.warning(f"Failed to create model ID: {manufacturer} {model_name}")
+                    logger.warning(f"오류 to create model ID: {manufacturer} {model_name}")
                     continue
                 
                 # Search by year (last 5 years)
@@ -338,11 +338,11 @@ class EncarCrawler:
                 
                 logger.info(f"--- {manufacturer} {model_name}: Collection complete ---")
             
-            db_helper.update_crawling_log('encar', 'Completed', total_collected)
+            db_helper.update_crawling_log('encar', '완료', total_collected)
             logger.info(f"✅ Encar crawling complete! Total {total_collected} items")
             
         except Exception as e:
-            db_helper.update_crawling_log('encar', 'Failed', total_collected, str(e))
+            db_helper.update_crawling_log('encar', '오류', total_collected, str(e))
             logger.error(f"Encar crawling failed: {e}")
         
         return total_collected

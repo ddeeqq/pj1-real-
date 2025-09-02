@@ -73,6 +73,19 @@ class DBHelper:
         """Return query results as pandas DataFrame"""
         with self.get_db_connection() as connection:
             try:
+                # numpy 타입을 Python 타입으로 변환
+                if params:
+                    import numpy as np
+                    converted_params = []
+                    for param in params:
+                        if isinstance(param, np.integer):
+                            converted_params.append(int(param))
+                        elif isinstance(param, np.floating):
+                            converted_params.append(float(param))
+                        else:
+                            converted_params.append(param)
+                    params = converted_params
+
                 df = pd.read_sql(query, connection, params=params)
                 return df
             except Error as e:
